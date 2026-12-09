@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBS 행동지원계획 발표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE  수업 발표: 차분하고 분명하게, 사례 중심
+   IDEA   도윤이가 좋아하는 지하철 노선도. PBS 절차가 차례로 지나는 역이 된다
+   PICTURE 표지의 노선(목차), 하단 진행 노선, 경쟁행동 경로, 단일대상 그래프
+   COLOUR 흰 바탕, 노선 초록(대체·긍정), 신호 빨강(문제행동), 노랑(선행·주의)
+   TYPE   Gothic A1 800 제목 + Noto Sans KR 본문
+   LAYOUT 가로로 넘기는 슬라이드, 각 장은 제목 위 + 2~3단, 폰에서는 한 단 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#15171c,#eceef1);--mut:light-dark(#596070,#a5abb5);--line:light-dark(#dde1e6,#2d3137);--soft:light-dark(#f3f5f7,#1b1e22);--g:light-dark(#00a84d,#34c978);--gs:light-dark(#e4f6eb,#12301f);--r:light-dark(#d93d32,#ff7064);--rs:light-dark(#fdeae8,#3a1a18);--y:light-dark(#c98c00,#ffc93d);--ys:light-dark(#fff4d6,#352b0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,min(1.12vw,2vh),28px)/1.6 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:break-word;display:flex;flex-direction:column;overflow:hidden}
+#deck{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(20px,min(3.2vw,5.5vh),80px) max(4vw,16px) clamp(14px,min(1.6vw,2.6vh),40px)}
+.in{max-width:min(100%,170vh);margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,min(1.7vw,3vh),36px)}
+h1,h2,h3{font-family:'Gothic A1','Noto Sans KR',sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(32px,min(4.6vw,8.2vh),96px);line-height:1.08;font-weight:800}
+h2{font-size:clamp(25px,min(2.7vw,4.8vh),62px);line-height:1.15;font-weight:800}
+h3{font-size:1.06em;line-height:1.35;font-weight:700;margin-bottom:8px}
+p{margin:0}
+.lead{font-size:1.15em;color:var(--mut)}
+.mut{color:var(--mut)}
+.sm{font-size:.88em}
+b.r,.r-t{color:var(--r)}b.g,.g-t{color:var(--g)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.w21{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(14px,2vw,28px)}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.box.g{background:var(--gs);border-color:color-mix(in srgb,var(--g) 35%,transparent)}
+.box.r{background:var(--rs);border-color:color-mix(in srgb,var(--r) 35%,transparent)}
+.box.y{background:var(--ys);border-color:color-mix(in srgb,var(--y) 40%,transparent)}
+.box.pl{background:transparent}
+ul,ol{margin:0;padding-left:1.2em}li+li{margin-top:5px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92em}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--soft);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.84em;font-weight:500;white-space:nowrap;border:1px solid var(--line);background:var(--soft)}
+.pill.r{background:var(--rs);color:var(--r);border-color:transparent}.pill.g{background:var(--gs);color:var(--g);border-color:transparent}.pill.y{background:var(--ys);color:var(--y);border-color:transparent}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.nt{display:none;margin-top:auto;border-top:1px dashed var(--line);padding-top:10px;color:var(--mut);font-size:.9em}
+body.notes .nt{display:block}
+.hyp{font-size:1.08em;line-height:1.65;border-left:5px solid var(--g);padding:4px 0 4px 16px}
+/* 표지 노선 */
+.cover{justify-content:center}
+.route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:clamp(18px,3vw,44px)}
+.route::before{content:"";position:absolute;left:8%;right:8%;top:24px;height:10px;border-radius:5px;background:var(--g)}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0 4px}
+.st i{width:58px;height:58px;border-radius:50%;background:var(--bg);border:8px solid var(--g);display:grid;place-items:center;font-style:normal;font-weight:800;font-family:'Gothic A1',sans-serif;font-size:18px;transition:transform .2s}
+.st:hover i,.st:focus-visible i{transform:scale(1.08)}
+.st b{font-family:'Gothic A1',sans-serif;font-size:1.05em}
+.st span{font-size:.82em;color:var(--mut)}
+.st.t i{border-color:var(--r)}
+/* 피라미드 */
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tier{width:var(--w);padding:14px 12% 12px;text-align:center;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);color:#fff}
+.tier b{display:block;font-family:'Gothic A1',sans-serif}
+.tier small{display:block;font-size:.84em;opacity:.95}
+.t3{--w:46%;background:var(--r)}.t2{--w:73%;background:var(--y);color:#1b1500}.t1{--w:100%;background:var(--g)}
+/* 막대 */
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.6em;align-items:center;gap:10px}
+.trk{height:22px;background:var(--soft);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.trk div{height:100%;background:var(--mut)}
+.trk div.hi{background:var(--r)}
+/* 산점도 */
+.sc td,.sc th{padding:6px;text-align:center;font-size:.88em}
+.sc td:first-child,.sc th:first-child{text-align:left;white-space:nowrap}
+.c{width:2.2em;height:28px;border-radius:4px;margin:auto;display:grid;place-items:center;font-weight:700;font-size:.85em}
+.c0{background:transparent;color:var(--mut)}.c1{background:color-mix(in srgb,var(--r) 22%,var(--bg))}.c2{background:color-mix(in srgb,var(--r) 55%,var(--bg))}.c3{background:var(--r);color:#fff}
+.rain{color:var(--y)}
+/* 경쟁행동 경로 */
+.path{display:grid;grid-template-columns:minmax(0,.85fr) 28px minmax(0,.85fr) 28px minmax(0,1.2fr) 28px minmax(0,1.2fr);grid-template-rows:repeat(3,1fr);gap:12px 0;align-items:stretch}
+.path .box{font-size:1.04em;padding:10px 16px;line-height:1.45}
+.path .pE,.path .pA{font-size:1.15em;line-height:1.6}
+.path .pE .k,.path .pA .k{font-size:.75em}
+.path .box{display:flex;flex-direction:column;justify-content:center}
+.path .k{font-size:.8em;color:var(--mut);font-weight:500}
+.ar{display:grid;place-items:center;color:var(--mut);font-size:22px}
+.pE{grid-column:1;grid-row:1/4}.pA{grid-column:3;grid-row:1/4}.a1{grid-column:2;grid-row:1/4}.a2{grid-column:4;grid-row:1/4}
+.b1{grid-column:5;grid-row:1}.b2{grid-column:5;grid-row:2}.b3{grid-column:5;grid-row:3}
+.c1a{grid-column:6;grid-row:1}.c2a{grid-column:6;grid-row:2}.c3a{grid-column:6;grid-row:3}
+.k1{grid-column:7;grid-row:1}.k2{grid-column:7;grid-row:2}.k3{grid-column:7;grid-row:3}
+.box.dash{border-style:dashed;border-width:2px}
+/* 카드 */
+.card{border-radius:14px;padding:18px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:center;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
+.card svg{width:86px;height:86px}
+.card .big{font:800 1.6em/1.1 'Gothic A1',sans-serif}
+.card.g{background:var(--gs);border:2px solid var(--g)}.card.y{background:var(--ys);border:2px solid var(--y)}
+/* 그래프 */
+.fig{position:relative;height:clamp(260px,44vh,430px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:'Noto Sans KR',sans-serif;font-size:13px}
+.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:.88em}
+.leg span::before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.abc{min-width:680px}.abc td,.abc th{font-size:.95em}.abc tbody th{background:var(--soft);vertical-align:middle}.abc ol{padding-left:1.1em}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
+.route.r5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.trip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.trip span{text-align:center;padding:8px 4px;border-radius:99px;border:2px dashed var(--g);font-size:.85em;white-space:nowrap}
+.trip.go span.on{animation:stamp .45s ease-out forwards;animation-delay:calc(var(--i,0)*.4s + .3s)}
+@keyframes stamp{0%{transform:scale(1)}45%{transform:scale(1.2) rotate(-6deg);background:var(--g);color:#fff;border-style:solid}100%{transform:scale(1) rotate(0);background:var(--g);color:#fff;border-style:solid;font-weight:700}}
+@media(prefers-reduced-motion:reduce){.trip span.on{background:var(--g);color:#fff;border-style:solid;font-weight:700}.trip.go span.on{animation:none}}
+.fade{display:grid;gap:8px}
+.fade div{display:grid;grid-template-columns:4.5em minmax(0,1fr) 7.5em;align-items:center;gap:10px;font-size:.9em}
+.fade span{position:relative;height:14px;border-radius:7px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.fade span::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px;background:var(--y);transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.fade.go span::before{width:var(--t)}
+.fade div:nth-child(2) span::before{transition-delay:.5s}
+.fade div:nth-child(3) span::before{transition-delay:1s}
+@media(prefers-reduced-motion:reduce){.fade span::before{transition:none}}
+.vid{border-radius:14px;background:light-dark(#15171c,#000);color:#fff;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;min-height:260px;position:relative}
+.vid .play{position:absolute;top:22px;right:22px;width:64px;height:64px}
+.vid .big{font:800 clamp(22px,2.2vw,32px)/1.2 'Gothic A1',sans-serif}
+.vid .sm{color:#c9ccd2}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--r);color:#fff;font-weight:700;text-decoration:none;margin-top:6px}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.grp td{font-weight:700;background:var(--soft);font-size:.9em}
+.seen td{background:var(--gs)}
+h1.one{font-size:clamp(26px,min(4.5vw,8vh),92px)}
+@media(min-width:600px){h1.one{white-space:nowrap}}
+.idea{display:flex;gap:6px;align-items:baseline}
+.idea .pill{flex:none}
+.idea+.idea{margin-top:4px}
+.box.fill{display:flex;flex-direction:column}
+.box.fill ol{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-size:1.1em}
+.box.fill li+li{margin-top:0}
+.box.fill h3{font-size:1.15em}
+.ctr th,.ctr td{text-align:center}
+.g2.eq>div:last-child{display:grid;grid-template-rows:1fr 1fr}
+.g2.eq>div:last-child .box h3{font-size:1.15em}
+.g2.eq>div:last-child .box p{font-size:1.14em;line-height:1.7}
+.formula{font:700 1.05em/1.5 'Gothic A1',sans-serif;text-align:center;padding:14px;border:2px solid var(--g);border-radius:10px}
+.refs li{font-size:.86em}
+/* 하단 노선 */
+#bar{flex:none;display:flex;align-items:center;gap:10px;padding:8px max(2vw,12px);border-top:1px solid var(--line);background:var(--bg)}
+#bar button{min-height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:500 15px 'Noto Sans KR',sans-serif;cursor:pointer}
+#bar button:disabled{opacity:.4;cursor:default}
+#bar button[aria-pressed=true]{background:var(--gs);border-color:var(--g)}
+button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+#trk{position:relative;flex:1;height:44px;cursor:pointer}
+#trk::before{content:"";position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--g) 30%,var(--bg))}
+#fill{position:absolute;left:0;top:19px;height:6px;border-radius:3px;background:var(--g);transition:width .3s}
+.dot{position:absolute;top:15px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--g)}
+.dot.on{width:20px;height:20px;top:12px;margin-left:-10px;border-width:5px}
+#where{font-size:14px;white-space:nowrap;color:var(--mut)}
+#where b{color:var(--ink);font-weight:700}
+@media(prefers-reduced-motion:reduce){#fill,.st i{transition:none}}
+@media(max-width:860px){.g3,.w21{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.route.r5{grid-template-columns:minmax(0,1fr)}
+.g2{grid-template-columns:minmax(0,1fr)}
+.path{display:flex;flex-direction:column;gap:8px}.path .ar{display:none}
+.path .b1,.path .b2,.path .b3{margin-top:6px}
+.route{grid-template-columns:minmax(0,1fr);gap:14px}
+.route::before{left:24px;right:auto;top:20px;bottom:20px;width:10px;height:auto}
+.st{flex-direction:row;text-align:left;align-items:center;gap:14px;padding:0}
+.st i{flex:none}
+.card{grid-template-columns:64px minmax(0,1fr)}.card svg{width:64px;height:64px}
+}
+@media(max-width:600px){
+.stack td:has(.idea){display:block;text-align:left}.stack td:has(.idea)::before{display:block;margin-bottom:6px;max-width:none}
+.stack tr.grp{padding:8px 0}.stack tr.grp td{justify-content:flex-start}.stack tr.grp td::before{display:none}
+#trk{display:none}#bar{justify-content:space-between}#fs{display:none}
+table{font-size:13px}th,td{padding:6px 4px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start;gap:4px 8px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:700;text-align:left;flex:none;max-width:40%;margin-right:auto}
+.tier{padding-inline:10%}.t3{--w:62%}.t2{--w:82%}
+}
+
+/* 등장 애니메이션: 표지 노선, A'B'C' 표 */
+.route::before{transform:scaleX(0);transform-origin:left center;transition:transform 1.4s cubic-bezier(.4,0,.2,1)}
+.route.go::before{transform:none}
+.route .st{opacity:0;translate:0 10px;transition:opacity .45s ease,translate .45s ease}
+.route.go .st{opacity:1;translate:0 0}
+.route .st:nth-child(1){transition-delay:.05s}.route .st:nth-child(2){transition-delay:.35s}.route .st:nth-child(3){transition-delay:.65s}.route .st:nth-child(4){transition-delay:.95s}.route .st:nth-child(5){transition-delay:1.25s}
+@media(max-width:760px){.route::before{transform:scaleY(0);transform-origin:center top}.route.go::before{transform:none}}
+.abc tbody tr:nth-child(2)>*{opacity:0;translate:0 12px;transition:opacity .5s ease,translate .5s ease}
+.abc.go tbody tr:nth-child(2)>*{opacity:1;translate:0 0}
+.abc tbody tr:nth-child(2)>th{transition-delay:.7s}.abc tbody tr:nth-child(2)>td:nth-child(2){transition-delay:1s}.abc tbody tr:nth-child(2)>td:nth-child(3){transition-delay:1.4s}.abc tbody tr:nth-child(2)>td:nth-child(4){transition-delay:1.8s}
+@media(prefers-reduced-motion:reduce){.route::before,.route .st,.abc tbody tr>*{transition:none!important}}
+@media(min-width:861px){.g3.al{grid-template-columns:minmax(0,.85fr) 28px minmax(0,.85fr) 28px minmax(0,1.2fr) 28px minmax(0,1.2fr);column-gap:0}.g3.al>:nth-child(1){grid-column:1/4}.g3.al>:nth-child(2){grid-column:5/6}.g3.al>:nth-child(3){grid-column:7/8}}
+.path .b1,.path .b2,.path .b3,.path .k1,.path .k2,.path .k3{text-align:center;align-items:center}
+.path .k,.path .pE .k,.path .pA .k{font-size:.92em;font-weight:800;margin-bottom:2px}
+.path .pE,.path .pA{text-align:center;align-items:center}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main id="deck">
+
+<!-- 1 표지 -->
+<section class="sl" data-st="시작"><div class="in cover">
+  <div class="tags"><span class="pill">방송 사례 분석</span><span class="pill">초등 1학년</span><span class="pill r">표적행동: 수업 중 교실 이탈</span></div>
+  <h1 class="one">금쪽이의 ‘교실 이탈’ 행동지원계획</h1>
+  <p class="lead">기능적 행동평가(FBA)를 적용한 긍정적 행동지원계획(BIP)</p>
+  <nav class="route r5" aria-label="발표 순서">
+    <button class="st t" data-go="2"><i>1</i><div><b>사례·학생</b><br><span>영상·정보·목표행동 · 2–4</span></div></button>
+    <button class="st" data-go="5"><i>2</i><div><b>기능분석</b><br><span>ABC표·기능 · 5–7</span></div></button>
+    <button class="st" data-go="8"><i>3</i><div><b>지원 아이디어</b><br><span>A’B’C’·조절 · 8–12</span></div></button>
+    <button class="st" data-go="13"><i>4</i><div><b>측정법</b><br><span>방법과 이유 · 13</span></div></button>
+    <button class="st" data-go="14"><i>5</i><div><b>정리·논의</b><br><span>14</span></div></button>
+  </nav>
+  <p class="mut sm">사례 출처: 채널A 「요즘 육아 금쪽같은 내새끼」 105회(2022. 7. 8. 방송)와 관련 보도. 아동은 방송 호칭인 ‘금쪽이’로 부릅니다.</p>
+  <p class="nt">발표 메모: 실제 방송 사례를 영상으로 함께 보고, 그 장면에서 기능을 찾아 지원계획을 세운다고 소개합니다. 아이를 평가하는 것이 아니라 행동과 상황을 분석한다는 점을 먼저 밝힙니다.</p>
+</div></section>
+
+<!-- 2 사례 영상 -->
+<section class="sl" data-st="사례·학생"><div class="in">
+  <h2>사례 영상: 수업 중 도서관으로 나가 버리는 금쪽이</h2>
+  <div class="w21">
+    <div class="vid">
+      <div class="play" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="var(--r)"/><path d="M32 25l24 15-24 15z" fill="#fff"/></svg></div>
+      <p class="big">교실에서 도서관으로</p>
+      <p class="sm">채널A WORLD · 00:50–03:12 시청 (약 2분 20초)</p>
+      <a class="btn" style="min-width:15.5em;justify-content:center" href="https://www.youtube.com/embed/QB_PotPtYC0?start=50&amp;end=192&amp;autoplay=1&amp;rel=0" target="_blank" rel="noopener">영상 재생 ↗</a>
+      <a class="sm" style="color:#c9ccd2" href="https://www.youtube.com/watch?v=QB_PotPtYC0&amp;t=50s" target="_blank" rel="noopener">재생이 안 되면 유튜브에서 열기 ↗</a>
+      <p class="sm">시간 여유가 있으면 26:20–34:11 집에서 글씨 연습하는 장면과 전문가 코멘트도 함께 봅니다.<br>5장 ABC표의 ‘추가 관찰’에 들어간 장면으로, 스킨십에 대한 감각 과민을 보여 줍니다.</p>
+    </div>
+    <div class="box g"><h3>영상 속 A·B·C 찾기</h3><ol>
+      <li><b>A</b> 교실을 나가기 직전에 무슨 일이 있었나요?</li>
+      <li><b>B</b> 아이는 무엇을 하고, 무엇이라고 말했나요?</li>
+      <li><b>C</b> 나간 뒤 선생님은 어떻게 했나요? 아이는 교실로 돌아왔나요?</li></ol>
+      <p class="sm mut" style="margin-top:10px">실제 아동의 영상입니다. 아이가 아닌 행동을 봅니다. 영상 속 위협적인 말은 전문가 연계가 필요한 위기 신호로 따로 다룹니다.</p></div>
+  </div>
+  <p class="nt">발표 메모: 영상을 틀기 전에 “이 장면에서 A·B·C를 찾아보세요”라고 안내합니다. 영상은 새 창에서 열립니다. 00:50부터 03:12까지(학교에 들어와 도서관으로 나가는 장면까지) 틀고 멈춘 뒤, 청중에게 A·B·C를 하나씩 물어보고 다음 장으로 넘어갑니다.</p>
+</div></section>
+
+<!-- 3 대상학생 -->
+<section class="sl" data-st="사례·학생"><div class="in">
+  <h2>대상학생: 공룡과 집라인을 좋아하는 1학년 금쪽이</h2>
+  <div class="g2">
+    <div class="tw"><table>
+      <tr><th>학생</th><td>금쪽이, 남, 8세 · 초등학교 1학년, 입학 3개월째</td></tr>
+      <tr><th>가족</th><td>아버지, 어머니, 16개월 남동생</td></tr>
+      <tr><th>발달·진단</th><td>만 4세에 언어 지연 판정, 언어치료·감각통합치료 · 방송에서 전문의가 아스퍼거 증후군(현재 기준 자폐스펙트럼장애)과 감각 과민성 소견</td></tr>
+      <tr><th>현재 상황</th><td>집라인 대기 중 또래를 밀고 모래·신발을 던진 일이 쌓여 학교폭력 신고 접수, 강제 전학 위기 <span class="mut sm">· 영상 09:58–10:43</span></td></tr>
+    </table></div>
+    <div class="box r fill"><h3>영상에서 보인 행동</h3><ol>
+      <li><b>수업 중 교실 이탈</b> · 국어 시간에 도서관으로 나감</li>
+      <li>교사·교장에게 반말, 위협적이고 극단적인 말</li>
+      <li>엄마 손목 깨물기, 엄마 손 치기, 또래 때리기</li>
+      <li>글씨 연습 중 소리 지르기</li></ol></div>
+  </div>
+  <div class="g2">
+    <div class="box g"><h3>강점과 좋아하는 것</h3><ul><li>공룡(티라노), 닌텐도·유튜브를 좋아함</li><li>집라인, 그네처럼 몸을 쓰는 놀이를 좋아함</li><li>날짜 같은 구체적인 정보를 정확히 기억해 말함</li><li>상황극 카드로 1:1 연습할 때는 차분히 참여 (14:33)</li></ul></div>
+    <div class="box y"><h3>지원이 필요한 점</h3><ul><li>“싫어요”를 말 대신 행동이나 극단적인 말로 표현</li><li>손잡기·토닥이기 같은 스킨십을 불편한 자극으로 느낌</li><li>평소 루틴이 깨지면 불안이 커짐</li><li>어른들의 대응이 그때그때 달라 일관되지 않음</li></ul></div>
+  </div>
+  <p class="nt">발표 메모: 좋아하는 것(공룡, 집라인)과 차분했던 장면(상황극 카드)이 뒤의 지원계획 재료가 됩니다.</p>
+</div></section>
+
+<!-- 4 목표행동 -->
+<section class="sl" data-st="사례·학생"><div class="in">
+  <h2>목표행동: 매 수업 반복되는 ‘교실 이탈’</h2>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>행동</th><th>유형</th><th>발생</th><th>결정</th></tr></thead>
+    <tbody>
+    <tr><td><b>① 수업 중 교실 이탈</b></td><td>파괴행동 (안전 위협, 학습 손실)</td><td>수업마다 반복</td><td><span class="pill r">표적행동</span></td></tr>
+    <tr><td>② 깨물기·때리기</td><td>파괴행동 (타해)</td><td>급식실·집·놀이터</td><td>안전 장치로 대응, 같은 기능이면 함께 지원</td></tr>
+    <tr><td>③ 반말·욕설</td><td>방해행동</td><td>지시·급식 때</td><td>대안 표현 “싫어요” 교수로 함께 지원</td></tr>
+    <tr><td>④ 죽음에 관한 발언</td><td>위기 신호</td><td>수시로</td><td>행동중재가 아닌 전문가 연계</td></tr>
+    </tbody></table></div>
+  <p>공격행동도 위험하지만 주로 친구 관계와 가정에서 일어나 학교에서 매일 측정하기 어렵습니다.<br>학교에서 <b>매 수업 눈에 보이게 반복되고</b>, 안전과 학습을 함께 위협하는 교실 이탈을 표적으로 정했습니다.</p>
+  <div class="box"><h3>조작적 정의</h3>
+    <p class="hyp">수업 시간에 교사의 허락 없이 교실 문 밖으로 몸 전체가 나가는 행동. 나갔다가 교실로 다시 들어오기 전까지를 1회로 센다.</p>
+    <div class="g2" style="margin-top:12px"><p><span class="pill r">포함</span> 활동 중 일어나 복도·운동장으로 나감</p><p><span class="pill">제외</span> 허락받고 화장실 가기, 교사가 보낸 심부름, 쉬는 시간 이동</p></div>
+  </div>
+  <p class="nt">발표 메모: 우선순위(파괴행동 ≫ 방해행동 &gt; 경미한 방해행동)와 함께 ‘학교에서 측정 가능한가’를 기준으로 골랐다고 설명합니다.</p>
+</div></section>
+
+<!-- 5 ABC -->
+<section class="sl" data-st="기능분석"><div class="in">
+  <h2>ABC표: 영상 속 장면을 A·B·C로 나눕니다</h2>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>영상 시간·장소</th><th>선행사건 (A)</th><th>행동 (B)</th><th>후속결과 (C)</th><th>비고 (분석)</th></tr></thead>
+    <tbody>
+    <tr class="grp"><td colspan="5" data-l="">▶ 영상으로 본 장면 · 교실 00:50–03:12</td></tr>
+    <tr class="seen"><td>00:50 교실, 담임</td><td>지각해 들어오자 인사·가방 정리 지시</td><td>책을 꺼내지 않고 다른 사람을 해치겠다는 말</td><td>“그런 말 하지 말라 그랬지” 짧게 말하고 수업 진행 → 수업에 참여하지 않고 두리번거림</td><td><span class="pill y">위기 신호</span><br>전문가 연계<br>지각으로 루틴이 깨진 아침</td></tr>
+    <tr class="seen"><td><b>01:30 교실 → 도서관, 담임</b></td><td>국어 문제 풀이, 발표 진행</td><td><b>“도서관 가고 싶어” 하며 신발을 신고 교실 밖으로 나감</b></td><td>교사가 제지하지 못하고 도서관으로 따라와 챙긴 뒤 급식실로 데려감 → 교실로 돌아오지 않음</td><td><span class="pill r">회피</span><span class="pill r">접근성</span><span class="pill r">관심</span><br>국어 과제를 피함<br>좋아하는 도서관에 머묾<br>교사가 따라와 1:1로 챙겨 줌</td></tr>
+    <tr class="grp"><td colspan="5" data-l="">추가 관찰 · 전체 영상에서 본 다른 장소</td></tr>
+    <tr><td>03:28 급식실, 담임·엄마</td><td>뜨거운 국물이 몸에 튐</td><td>“안 먹어” 소리 지르고 엄마 손목을 깨묾</td><td>엄마가 손을 빼고 약을 발라 줌, 교사가 상태 확인 → 진정 후 식사</td><td><span class="pill r">회피</span><br>뜨거움·통증을 말로 표현하지 못함</td></tr>
+    <tr><td>07:04 운동장, 교장</td><td>수업 시간에 교실을 나와 운동장에서 집라인을 타던 중, 교장선생님이 다가와 다정하게 학교생활을 물음</td><td>반말과 부모에 대한 극단적인 말</td><td>“엄마 아빠가 얼마나 사랑하는데” 하며 길게 설득 → 거부하는 말을 이어 감</td><td><span class="pill r">접근성</span><span class="pill r">관심</span><span class="pill y">위기 신호</span><br>수업 대신 집라인을 탐<br>교장과 1:1 대화를 얻음<br>극단적인 말이 대화를 길게 끌어냄</td></tr>
+    <tr><td>17:47 키즈카페, 사촌 누나</td><td>여러 아이와 놀이 공간을 함께 씀</td><td>옆 아이를 손으로 때림</td><td>누나가 쫓아와 “때리지 마, 네가 잘못했어” 지적 → 잠시 멈춤</td><td><span class="pill r">접근성</span><br>공간·차례를 말로 요청하지 못함</td></tr>
+    <tr><td>26:20 집, 엄마</td><td>글씨 연습을 시키며 손을 잡고 몸을 토닥임</td><td>“잡지 마요” 소리 지르고 엄마 손을 침</td><td>“미안해”, “콜라 줄게” 달래며 스킨십을 계속함 → 울음</td><td><span class="pill r">회피</span><br>쓰기 과제와 촉각 자극 피하기<br>공격 뒤 콜라는 정적 강화</td></tr>
+    </tbody></table></div>
+  <div class="g2">
+    <div class="box g"><h3>문제행동이 없었던 장면</h3><p><b>14:33</b> 집라인 상황극 카드로 존댓말 연습: 1:1, 좋아하는 소재, 선택권이 있자 차분히 참여<br><b>52:50</b> 오은영 박사가 ‘살살 하이파이브’를 알려 주자 조심스럽게 성공: 방법을 구체적으로 가르치면 해냄</p></div>
+    <div class="box"><h3>표에서 보이는 패턴</h3><p>과제·자극이 부담스러우면 나가거나 공격하고, 어른은 따라가 챙기거나 달래며 보상을 줍니다. 같은 행동에 대응이 매번 달라집니다.</p></div>
+  </div>
+  <p class="sm mut">수업에서는 교실 장면만 보여 주고, 나머지는 조원이 전체 영상을 보고 기록한 내용입니다.</p>
+  <p class="nt">발표 메모: 초록 칸(방금 본 교실 장면)을 청중의 답과 먼저 맞춰 봅니다. 그다음 “영상으로는 교실 장면만 보여 드렸고, 나머지는 저희가 전체 영상을 보고 관찰한 기록입니다. 다른 장소에서도 같은 기능이 반복됩니다”라고 말합니다.</p>
+</div></section>
+
+<!-- 6 기능 -->
+<section class="sl" data-st="기능분석"><div class="in">
+  <h2>기능: 부담스러운 과제와 자극을 피하고, 원하는 곳과 관심을 얻습니다</h2>
+  <div class="tw"><table>
+    <tr><th>배경사건 (E)</th><td>지각 등으로 루틴이 깨진 날, 원치 않는 스킨십이 이어질 때, 감각 과민성</td></tr>
+    <tr><th>선행사건 (A)</th><td>국어 문제 풀이·글씨 연습 같은 쓰기·발표 과제, 뜨거움 같은 불편한 감각, 여럿이 쓰는 놀이 공간</td></tr>
+    <tr><th>행동 (B)</th><td><b class="r">교실 이탈</b> (함께 나타나는 반말·극단적인 말·공격)</td></tr>
+    <tr><th>후속결과 (C)</th><td>과제 중단 (회피) · 도서관에 머묾 (접근성) · 교사가 따라와 1:1로 챙김, 길게 설득함 (관심)</td></tr>
+  </table></div>
+  <div class="g2">
+    <div class="box"><h3>가설 1 · 회피</h3><p class="hyp">금쪽이의 교실 이탈 기능은 <b>부담스러운 과제 피하기</b>이고, 국어 문제 풀이·발표 같은 과제가 주어질 때(A) 발생하며, 교실을 나가 과제를 하지 않게 되는 것(C)이 행동을 유지시킨다.</p></div>
+    <div class="box"><h3>가설 2 · 접근성·관심</h3><p class="hyp">금쪽이의 교실 이탈 기능은 <b>원하는 장소와 어른의 관심 얻기</b>이고, 교실 활동이 부담스러울 때(A) 발생하며, 도서관에 머물고 교사가 따라와 1:1로 챙겨 주는 것(C)이 행동을 유지시킨다.</p></div>
+    <div class="box"><h3>가설 3 · 시간·장소·사람</h3><p class="hyp">이탈과 거친 말은 주로 지각한 아침, 국어 시간, 급식실, 엄마와 공부할 때 일어난다.</p></div>
+    <div class="box"><h3>가설 4 · 원격사건(E)</h3><p class="hyp">루틴이 깨진 날(지각, 촬영 같은 예외 상황), 원치 않는 스킨십이 이어진 날에 더 심해진다.</p></div>
+  </div>
+  <div class="box g"><h3>행동이 대신하는 말</h3><p>감각 과민성이 있는데 “싫어요”, “아파요”, “쉬고 싶어요”를 말할 방법이 부족합니다. 그래서 <b>나가기·깨물기·극단적인 말이 그 말을 대신</b>하고 있습니다. 방송에서 전문의가 같은 분석을 했습니다.</p></div>
+  <p class="nt">발표 메모: 가설은 ‘기능은 ~이고, ~한 상황에서 발생하며, ~가 유지시킨다’ 틀로 씁니다. 마지막 상자가 대안행동으로 넘어가는 다리입니다.</p>
+</div></section>
+
+<!-- 7 경쟁행동 경로 -->
+<section class="sl" data-st="기능분석"><div class="in">
+  <h2>경쟁행동 경로: 같은 결과를 더 쉽게 얻는 길을 만듭니다</h2>
+  <div class="path">
+    <div class="box y pE"><span class="k">배경사건</span><b>루틴이 깨진 날<br>원치 않는 스킨십</b></div>
+    <div class="ar a1">→</div>
+    <div class="box y pA"><span class="k">선행사건</span><b>국어 문제 풀이·쓰기 과제<br>불편한 감각</b></div>
+    <div class="ar a2">→</div>
+    <div class="box g b1"><span class="k">바람직한 행동</span><b>순서표를 보고 과제 참여</b></div>
+    <div class="ar c1a">→</div>
+    <div class="box g k1"><span class="k">결과</span>칭찬<br>과제 후 도서관 가기<br>또는<br>공룡책 읽기 (선택)</div>
+    <div class="box r b2"><span class="k">문제행동</span><b>교실 이탈</b></div>
+    <div class="ar c2a">→</div>
+    <div class="box r k2"><span class="k">유지 결과</span>과제 회피<br>도서관 가기<br>교사의 1:1 챙김</div>
+    <div class="box g dash b3"><span class="k">대체행동</span><b>‘쉬고 싶어요’ 카드<br>“도서관 가고 싶어요” 요청<br>“잡지 마세요”</b></div>
+    <div class="ar c3a">→</div>
+    <div class="box g dash k3"><span class="k">같은 기능의 결과</span>교실 안 조절 코너 3분<br>과제 3개 뒤 도서관 5분<br>접촉 멈춤</div>
+  </div>
+  <div class="g3 al">
+    <div class="box"><h3>같은 결과</h3><p>나가서 얻던 ‘벗어나기’와 ‘도서관’을 교실 안 휴식과 약속된 도서관 시간으로 얻습니다.</p></div>
+    <div class="box"><h3>더 적은 노력</h3><p>카드를 내거나 한 마디 하면 됩니다. 신발을 신고 나가는 것보다 쉽습니다.</p></div>
+    <div class="box"><h3>더 빠르고 확실한 결과</h3><p>처음 2주는 카드나 말을 쓰면 바로 들어줍니다.</p></div>
+  </div>
+  <p class="nt">발표 메모: 금쪽이가 직접 “도서관 가고 싶어”라고 말했다는 점이 중요합니다. 이미 말할 수 있는 요구를, 나가지 않고 ‘요청’하는 방식으로 바꿔 주는 것입니다.</p>
+</div></section>
+
+<!-- 8 A'B'C' -->
+<section class="sl" data-st="지원 아이디어"><div class="in">
+  <h2>지원계획: 기존 ABC를 A’B’C’로 바꿉니다</h2>
+  <div class="tw"><table class="abc">
+    <thead><tr><th>기존 ABC</th><th>선행사건 → A’</th><th>행동 → B’</th><th>후속결과 → C’</th></tr></thead>
+    <tbody>
+    <tr><th>지금</th><td>국어 문제 풀이·쓰기, 뜨거움 같은 감각 자극, 원치 않는 스킨십, 루틴이 깨진 아침</td><td class="r-t">교실 이탈, 극단적인 말, 깨물기·때리기</td><td>과제 회피, 도서관, 교사가 따라와 챙김, 콜라로 달래기</td></tr>
+    <tr><th>바꾼 뒤</th><td><ol>
+      <li><b>수업 순서표</b>: 끝난 칸은 스스로 체크, 끝에 도서관 시간 표시</li>
+      <li><b>과제 쪼개기와 선택</b>: 3문제씩, 말이나 그림으로 답하기</li>
+      <li><b>관심사 활용</b>: 공룡 소재 읽기·문제</li>
+      <li><b>교실 안 조절 코너</b>: 나가지 않고 쉴 곳</li>
+      <li><b>만지기 전에 묻기</b>: 학교·가정 공통 규칙</li>
+      <li>지각한 날 아침 정착 순서카드, 예외 일정은 미리 알림</li></ol></td>
+    <td><ol>
+      <li><b>‘쉬고 싶어요’ 카드</b> → 조절 코너 3분 (회피 대체)</li>
+      <li><b>“도서관 가고 싶어요”</b> 요청 → 먼저–그다음 (접근성 대체)</li>
+      <li><b>“잡지 마세요”, “뜨거워요”, “도와주세요”</b> 말하기</li>
+      <li><b>“같이 놀자”, “내 차례”</b> 요청</li>
+      <li>감정 신호등 보고 진정 방법 스스로 고르기</li></ol></td>
+    <td><ol>
+      <li>카드·말을 쓰면 즉시 들어주고 구체적으로 칭찬</li>
+      <li>조절 코너에서 스스로 돌아오면 스스로 스티커</li>
+      <li>스티커가 모이면 도서관·공룡책 시간 (스스로 고름)</li>
+      <li>이탈 시 따라가 챙기지 않고 짧게 교실로 안내 (<b>소거</b>)</li>
+      <li>공격 뒤에는 콜라 같은 보상으로 달래지 않기</li></ol></td></tr>
+    </tbody></table></div>
+  <div class="g2">
+    <div class="box g"><h3>핵심: 스스로 하게 하기</h3><p>처음엔 교사가 돕지만, 순서 확인·휴식 요청·거절 표현·기록·보상 선택을 하나씩 <b>금쪽이에게 넘깁니다</b>.</p></div>
+    <div class="box y"><h3>안전 장치</h3><p>이탈·공격은 가이드라인의 위기 대응 4단계(상황 알림 → 행동 중재 → 상황 종료 → 사후 조치)로 대응합니다. 해치겠다는 말과 죽음에 관한 발언은 즉시 보호자·Wee클래스·전문의와 연계합니다.</p></div>
+  </div>
+  <p class="nt">발표 메모: 각 칸이 앞의 ABC표 어느 장면을 바꾼 것인지 짚어 가며 설명합니다. 예: 01:30 도서관 이탈 → B’ 2번, 26:20 스킨십 → A’ 5번과 B’ 3번.</p>
+</div></section>
+
+<!-- 9 아이디어 모음 -->
+<section class="sl" data-st="지원 아이디어"><div class="in">
+  <h2>같은 기능을 채우는 다양한 아이디어</h2>
+  <p class="sm mut"><span class="pill g">채택</span> 계획에 넣은 아이디어 · <span class="pill">후보</span> 조 토의에서 나왔지만 보류한 아이디어</p>
+  <div class="g2">
+    <div class="box"><h3 class="r-t">회피 기능 · “하기 싫어요, 불편해요”</h3><div class="tw"><table class="stack">
+      <thead><tr><th>구분</th><th>아이디어</th></tr></thead>
+      <tbody>
+      <tr><td>A’</td><td><div class="idea"><span class="pill g">채택</span><span>수업 순서표, 끝난 칸 스스로 체크</span></div><div class="idea"><span class="pill g">채택</span><span>과제 쪼개기, 답하는 방법 선택</span></div><div class="idea"><span class="pill g">채택</span><span>교실 안 조절 코너</span></div><div class="idea"><span class="pill">후보</span><span>급식은 식혀서 받기, 양 스스로 정하기</span></div></td></tr>
+      <tr><td>B’</td><td><div class="idea"><span class="pill g">채택</span><span>‘쉬고 싶어요’ 카드 (시간당 2장)</span></div><div class="idea"><span class="pill g">채택</span><span>“싫어요”, “도와주세요” 말하기</span></div><div class="idea"><span class="pill">후보</span><span>손바닥 내밀기 ‘멈춤’ 신호</span></div></td></tr>
+      <tr><td>C’</td><td><div class="idea"><span class="pill g">채택</span><span>휴식 뒤 스스로 복귀하면 스티커</span></div><div class="idea"><span class="pill g">채택</span><span>도움 요청에는 즉시 도움</span></div><div class="idea"><span class="pill g">채택</span><span>이탈해도 과제는 짧게 유지</span></div></td></tr>
+      </tbody></table></div></div>
+    <div class="box"><h3 class="r-t">접근성·관심 기능 · “도서관 가고 싶어요, 봐 주세요”</h3><div class="tw"><table class="stack">
+      <thead><tr><th>구분</th><th>아이디어</th></tr></thead>
+      <tbody>
+      <tr><td>A’</td><td><div class="idea"><span class="pill g">채택</span><span>과제 뒤 도서관·공룡책 시간을 순서표에 표시</span></div><div class="idea"><span class="pill g">채택</span><span>짝 활동에 역할 주기</span></div><div class="idea"><span class="pill g">채택</span><span>수업 중 교사가 먼저 짧게 자주 말 걸기</span></div><div class="idea"><span class="pill">후보</span><span>집라인 상황극 카드처럼 좋아하는 소재로 사회기술 연습</span></div></td></tr>
+      <tr><td>B’</td><td><div class="idea"><span class="pill g">채택</span><span>“같이 놀자”, “내 차례” 요청하기</span></div><div class="idea"><span class="pill g">채택</span><span>“도서관 가고 싶어요” 요청하기</span></div><div class="idea"><span class="pill">후보</span><span>놀이 차례판 쓰기</span></div></td></tr>
+      <tr><td>C’</td><td><div class="idea"><span class="pill g">채택</span><span>바르게 요청하면 바로 응하기</span></div><div class="idea"><span class="pill g">채택</span><span>교실에 머문 시간에 1:1 칭찬 몰아주기</span></div><div class="idea"><span class="pill g">채택</span><span>이탈 시 따라가 챙기지 않기, 공격 뒤 보상 없음</span></div></td></tr>
+      </tbody></table></div></div>
+  </div>
+  <p class="nt">발표 메모: 조원 각자가 낸 아이디어를 기능별로 모았습니다. 보류한 후보는 왜 보류했는지 한 문장씩 말할 수 있게 준비합니다.</p>
+</div></section>
+
+<!-- 10 B' -->
+<section class="sl" data-st="지원 아이디어"><div class="in">
+  <h2>B’ 대체행동: 나가는 대신 ‘말하고 쉬기’를 가르칩니다</h2>
+  <div class="g2">
+    <div class="card y"><svg viewBox="0 0 86 86" aria-hidden="true"><rect x="12" y="26" width="62" height="42" rx="8" fill="var(--bg)" stroke="var(--y)" stroke-width="7"/><path d="M30 40v14M43 40v14M56 40v14" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M26 18h34" stroke="var(--y)" stroke-width="7" stroke-linecap="round"/></svg>
+      <div><div class="big" style="color:var(--y)">쉬고 싶어요</div><p class="sm">하기 싫은 활동 앞에서 · 결과: 교실 안 조절 코너 3분 · <b>회피 기능</b></p></div></div>
+    <div class="card g"><svg viewBox="0 0 86 86" aria-hidden="true"><rect x="10" y="14" width="66" height="44" rx="12" fill="var(--bg)" stroke="var(--g)" stroke-width="7"/><path d="M28 58l-6 16 18-16" fill="var(--g)"/><path d="M28 36h30" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/></svg>
+      <div><div class="big g-t">“잡지 마세요” “도와주세요”</div><p class="sm">스킨십·과제가 불편할 때 · 결과: 접촉 멈춤, 도움 받기 · <b>회피 기능</b></p></div></div>
+  </div>
+  <div class="g2 eq">
+    <div class="box fill"><h3>교수 절차</h3><ol>
+      <li><b>상황극 카드</b>: 차분히 참여했던 집라인 상황극 카드 방식으로 “쉬고 싶어요”, “잡지 마세요” 연습</li>
+      <li><b>모델링·역할극</b>: 교사가 시범, 하루 3회 짧게 연습</li>
+      <li><b>촉진</b>: 일어나려는 순간 카드 가리키기 → 눈짓 → 촉진 없이</li>
+      <li><b>즉시 강화</b>: 처음 2주는 카드·말을 쓸 때마다 바로 들어줌</li>
+      <li><b>스스로 쓰기</b>: 카드를 책상에 붙여 두고 스스로 꺼내 쓰기</li></ol></div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="box g"><h3>접근성 대체도 함께</h3><p>“도서관 가고 싶어요”라고 말하면 “먼저 3문제, 그다음 도서관 5분”으로 들어줍니다. 놀이에서는 “같이 놀자”, “내 차례”를 가르칩니다.</p></div>
+      <div class="box y"><h3>휴식 카드 남용 막기</h3><p>한 시간에 2장, 휴식 뒤엔 반드시 과제로 돌아옵니다. 조절 코너는 교실 안이라 수업과 연결이 끊기지 않습니다.</p></div>
+    </div>
+  </div>
+  <p class="nt">발표 메모: 기능적 의사소통훈련(FCT)을 소개합니다. 금쪽이는 말을 할 수 있으므로 카드는 처음의 다리이고, 최종 목표는 말로 표현하기입니다.</p>
+</div></section>
+
+<!-- 11 C' -->
+<section class="sl" data-st="지원 아이디어"><div class="in">
+  <h2>C’ 후속결과: 말하면 얻고, 나가면 얻지 못합니다</h2>
+  <div class="g3">
+    <div class="box g"><h3>강화</h3><ul>
+      <li>카드·말을 쓰면 바로 들어주고 구체적으로 칭찬: “말로 해 줘서 쉴 수 있어.”</li>
+      <li>교실에 머문 수업 칸에 금쪽이가 스스로 스티커</li>
+      <li>스티커가 모이면 도서관·공룡책 시간, 무엇을 할지는 스스로 고름</li></ul></div>
+    <div class="box r"><h3>나갔을 때</h3><ul>
+      <li>안전을 확인하고 짧고 차분하게 교실로 안내</li>
+      <li>도서관까지 따라가 챙기거나 긴 설득을 하지 않음 (접근성·관심 소거)</li>
+      <li>돌아오면 과제를 짧게라도 마침 (회피 소거)</li>
+      <li>반말·욕설에는 “싫으면 ‘싫어요’라고 말해” 하고 대안 표현만 알려 줌</li></ul></div>
+    <div class="box"><h3>하지 않을 것</h3><ul>
+      <li>따라 나가 챙겨서 다음 활동으로 데려가기: 이탈을 강화함</li>
+      <li>공격 뒤 “콜라 줄게” 같은 보상으로 달래기</li>
+      <li>그때그때 다른 대응: 일관성이 없으면 행동이 유지됨</li>
+      <li>공개적 꾸중, 친구들 앞에서 비교</li>
+      <li>원치 않는 스킨십으로 달래기 (감각 과민)</li></ul></div>
+  </div>
+  <div class="box y"><h3>소거 폭발과 일관성</h3><p>처음엔 이탈이 잠깐 늘 수 있습니다. 담임·교장·보건·가정이 같은 대응을 지키도록 미리 약속합니다. 방송에서도 아빠가 복도에 머물며 매번 같은 말로 교실에 돌려보내는 일관성을 강조했습니다.</p></div>
+  <p class="nt">발표 메모: 영상 속 담임이 도서관까지 따라가 챙기고, 교장선생님이 길게 설득하는 것은 따뜻한 대응이지만, 이탈 직후에 주어지면 이탈을 강화할 수 있다는 점을 조심스럽게 설명합니다. 같은 관심을 교실에 있을 때 주는 것이 핵심입니다.</p>
+</div></section>
+
+<!-- 12 통제에서 조절로 -->
+<section class="sl" data-st="지원 아이디어"><div class="in">
+  <h2>교사의 ‘통제’에서 금쪽이의 ‘조절’로 넘겨줍니다</h2>
+  <div class="w21">
+    <div class="tw"><table class="stack">
+      <thead><tr><th>영역</th><th>처음: 교사가 한다</th><th>나중: 금쪽이가 한다</th></tr></thead>
+      <tbody>
+      <tr><td><b>활동 시작</b></td><td>교사가 지시함</td><td>순서표를 보고 스스로 시작</td></tr>
+      <tr><td><b>휴식</b></td><td>교사가 도서관까지 따라가 데려옴</td><td>카드를 내고 조절 코너에 스스로 다녀옴</td></tr>
+      <tr><td><b>거절 표현</b></td><td>교사가 대신 말해 줌</td><td>“싫어요”, “만지지 마세요”를 스스로 말함</td></tr>
+      <tr><td><b>감정 조절</b></td><td>교사가 진정시킴</td><td>감정 신호등을 보고 진정 방법을 고름</td></tr>
+      <tr><td><b>놀이 차례</b></td><td>교사가 친구 사이를 중재</td><td>“같이 놀자”, “내 차례”를 스스로 요청</td></tr>
+      <tr><td><b>강화</b></td><td>교사가 칭찬·스티커</td><td>교실에 머문 칸을 스스로 표시, 하교 전 자기평가</td></tr>
+      </tbody></table></div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="box g"><h3>나의 교실 지킴 표 (자기점검표)</h3>
+        <div class="trip" aria-label="수업 6칸 중 4칸 성공 표시 예시"><span class="on">1교시</span><span class="on">2교시</span><span>3교시</span><span class="on">4교시</span><span class="on">급식</span><span>5교시</span><span class="on">조절 코너</span><span class="on">자기평가</span></div>
+        <p class="sm" style="margin-top:10px">교실에 머문 수업마다 금쪽이가 직접 칸을 채웁니다. 교사 기록과 비교해 맞으면 스티커 하나를 더 줍니다. <span class="mut">(예시)</span></p></div>
+      <div class="box"><h3>넘겨주는 속도</h3><div class="fade">
+        <div><b>1–2주</b><span style="--t:90%"></span><small>교사 촉진 많이</small></div>
+        <div><b>3–4주</b><span style="--t:50%"></span><small>촉진 줄이기</small></div>
+        <div><b>5주부터</b><span style="--t:15%"></span><small>금쪽이 스스로</small></div></div>
+        <p class="sm mut" style="margin-top:8px">막대 길이는 교사가 돕는 정도</p></div>
+    </div>
+  </div>
+  <p class="hyp">행동을 교사가 막아 주는 것이 아니라, 금쪽이가 자기 마음을 알아차리고 말로 표현하며 스스로 조절하도록 넘겨주는 것이 이 계획의 목표입니다.</p>
+  <p class="nt">발표 메모: 자기점검, 자기선택, 자기평가, 자기강화라는 자기관리 전략 용어를 함께 소개합니다.</p>
+</div></section>
+
+<!-- 13 측정 -->
+<section class="sl" data-st="측정법"><div class="in">
+  <h2>측정: 빈도기록법과 지속시간기록법을 함께 쓰려고 합니다</h2>
+  <div class="g2">
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="box"><h3>이 방법을 고른 이유</h3><ul>
+        <li>교실 이탈은 문을 나가는 순간과 돌아오는 순간이 분명해 <b>셀 수 있고 시간도 잴 수 있습니다</b>.</li>
+        <li><b>빈도기록법</b>: 수업마다 몇 번 나갔는지 셉니다.</li>
+        <li><b>지속시간기록법</b>: 횟수가 줄어도 한 번에 오래 나가 있으면 학습 손실이 크므로, 교실 밖에 머문 시간도 잽니다.</li></ul></div>
+      <p class="formula">하루 이탈 횟수 · 하루 교실 밖 누적 시간(분)</p>
+    </div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="box g"><h3>함께 기록할 것</h3><ul>
+        <li><b class="g">대체행동</b>: ‘쉬고 싶어요’ 카드·“싫어요” 사용 횟수</li>
+        <li><b>자기점검 정확도</b>: 금쪽이 표시와 교사 기록이 일치한 비율</li></ul>
+        <p class="sm mut" style="margin-top:8px">두 번째 기록으로 금쪽이가 자기 행동을 얼마나 정확히 알아차리는지 봅니다.</p></div>
+      <div class="box pl"><h3>기록지 예시 (일부)</h3><div class="tw"><table class="ctr">
+        <tr><th>교시</th><th>이탈</th><th>밖에 있던 시간</th><th>카드·말</th></tr>
+        <tr><td>1교시</td><td class="r-t">1회</td><td class="r-t">6분</td><td>없음</td></tr>
+        <tr><td>2교시</td><td>0회</td><td>0분</td><td class="g-t">쉬고 싶어요</td></tr>
+        <tr><td>3교시</td><td>0회</td><td>0분</td><td class="g-t">도와주세요</td></tr>
+      </table></div></div>
+    </div>
+  </div>
+  <p class="nt">발표 메모: 측정은 짧게 방법과 이유만 말합니다. 기초선을 최소 3회기 잰 뒤 중재하고, 그래프에서 상향·하향·평평을 보고 판단한다는 점만 덧붙입니다.</p>
+</div></section>
+
+<!-- 14 정리 -->
+<section class="sl" data-st="정리"><div class="in">
+  <h2>정리: 교실 이탈은 금쪽이가 할 줄 아는 ‘말’이었습니다</h2>
+  <div class="g3">
+    <div class="box g"><h3>기능을 찾고</h3><p>영상 속 여러 행동이 ‘부담스러운 과제·자극 피하기’와 ‘원하는 곳·관심 얻기’ 두 기능으로 모였습니다.</p></div>
+    <div class="box g"><h3>같은 기능의 대안행동으로</h3><p>“쉬고 싶어요”, “도서관 가고 싶어요”, “잡지 마세요”가 나가기·깨물기·극단적인 말과 같은 결과를 더 쉽게 얻게 합니다.</p></div>
+    <div class="box g"><h3>금쪽이에게 넘겨줍니다</h3><p>순서 확인, 휴식 요청, 거절, 기록, 보상 선택을 금쪽이가 스스로 하게 됩니다.</p></div>
+  </div>
+  <div>
+    <div class="box"><h3>함께 생각해 볼 질문</h3><ol>
+      <li>방송 솔루션은 ‘단호한 원칙’과 복도에서의 재입실 지도였습니다. 교사의 단호함과 학생의 스스로 조절은 어떻게 함께 갈 수 있을까요?</li>
+      <li>영상 속 어른들의 따뜻한 1:1 대응이 오히려 이탈을 강화할 수 있을까요? 그 관심을 언제 주면 좋을까요?</li>
+      <li>죽음에 관한 발언처럼 행동지원만으로 다룰 수 없는 신호는 학교에서 어떻게 연계해야 할까요?</li></ol></div>
+  </div>
+  <div class="box pl"><h3>참고 자료</h3><ul class="refs">
+    <li>채널A (2022. 7. 8.). 요즘 육아 금쪽같은 내새끼 105회. 채널A WORLD 유튜브 재편집 영상.</li>
+    <li>머니투데이 (2022. 7. 8.). “날 죽였으면” 8살 금쪽이, 오은영 진단 뭐길래. · 서울신문 (2022. 7. 10.). 오은영에 침 뱉고 손 깨문 금쪽이. · iMBC (2022. 7. 8.). 강제 전학 위기 금쪽이.</li>
+    <li>서울특별시교육청 (2025). 「장애학생 행동중재 가이드라인」 학교 현장 실행 도움자료.</li>
+    <li>양명희 (2012). 행동수정 이론에 기초한 개별 차원의 긍정적 행동지원. 학지사.</li>
+    <li>Carr, E. G., &amp; Durand, V. M. (1985). Reducing behavior problems through functional communication training. <i>Journal of Applied Behavior Analysis, 18</i>(2), 111–126.</li></ul></div>
+  <p class="sm mut">방송과 보도 내용은 사례 분석에만 사용했으며, 지원계획은 방송의 실제 솔루션과 다릅니다.</p>
+  <p class="nt">발표 메모: 마지막 문장을 천천히 말한 뒤 논의 질문 1번을 청중에게 던지고 질문을 받습니다.</p>
+</div></section>
+
+</main>
+<div id="bar">
+  <button id="prev" aria-label="이전 장">‹ 이전</button>
+  <div id="where"><b id="stn"></b> · <span id="num"></span></div>
+  <div id="trk" aria-hidden="true"><div id="fill"></div></div>
+  <button id="nb" aria-pressed="false" title="N 키">메모</button>
+  <button id="fs" title="F 키">전체화면</button>
+  <button id="next" aria-label="다음 장">다음 ›</button>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const deck=$('#deck'),sl=[...deck.querySelectorAll('.sl')],N=sl.length;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0;
+const trk=$('#trk');
+trk.insertAdjacentHTML('beforeend',sl.map((s,i)=>`<span class="dot" style="left:${(i/(N-1))*100}%"></span>`).join(''));
+const dots=[...trk.querySelectorAll('.dot')];
+document.querySelectorAll('.trip').forEach(t=>[...t.querySelectorAll('.on')].forEach((x,k)=>x.style.setProperty('--i',k)));
+function show(i){cur=i;$('#stn').textContent=sl[i].dataset.st;$('#num').textContent=(i+1)+' / '+N;
+  $('#fill').style.width=(i/(N-1))*100+'%';dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+  document.querySelectorAll('.fade,.trip,.route,.abc').forEach(f=>{if(!sl[i].contains(f)){f.classList.remove('go')}else if(!f.classList.contains('go')){requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.add('go')))}});
+  $('#prev').disabled=i===0;$('#next').disabled=i===N-1;
+  try{history.replaceState(null,'','#s'+(i+1))}catch(e){}}
+function go(i,inst){i=Math.max(0,Math.min(N-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:(inst||reduce)?'auto':'smooth'});show(i)}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)show(sl.indexOf(e.target))},{root:deck,threshold:.6});
+sl.forEach(s=>io.observe(s));
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+trk.onclick=e=>{const r=trk.getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*(N-1)))};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go-1));
+function notes(){const on=document.body.classList.toggle('notes');$('#nb').setAttribute('aria-pressed',on)}
+$('#nb').onclick=notes;
+function fsT(){try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(e){}}
+$('#fs').onclick=fsT;
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home'){go(0)}else if(k==='End'){go(N-1)}
+  else if(k==='n'||k==='N'||k==='ㅜ'){notes()}else if(k==='f'||k==='F'||k==='ㄹ'){fsT()}});
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);if(m)go(+m[1]-1,true)}
+addEventListener('hashchange',fromHash);
+const dro=new ResizeObserver(()=>deck.scrollTo({left:cur*deck.clientWidth}));dro.observe(deck);
+
+fromHash();show(cur);
+}
+</script>
+</body>
+</html>
